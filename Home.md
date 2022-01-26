@@ -40,21 +40,32 @@ Przetwornik cyfrowo analogowy komunikuje się poprzez magistralę I2C (pozwala o
 magistrali o dwóch liniach SDA i SCL oraz masy).
 
 Inicjalizacja połączenia I2C w C:
+```
+int file_i2c;
+char *filename = "/dev/i2c-1";
+if ((file_i2c = open(filename, O_RDWR)) < 0) {
+    perror("Failed to open the i2c bus");
+    exit(1);}
+int addr = adres;`         // adres urządzenia odczytany po wykonaniu polecenia `i2cdetect -y 1`
+if (ioctl(file_i2c, I2C_SLAVE, addr) < 0) {
+    printf("Failed to acquire bus access and/or talk to slave.\n");
+    exit(1)};
+```
 
-`int file;`
 
-`char *filename = "/dev/i2c-1";`
+Wiadomość do aktualizacji wyjść analogowych: 00000000 00001000
 
-`if ((file = open(filename, O_RDWR)) < 0) {`
+```
+/* zapis nowej wartości na wybrany kanał DAC - kanały 1 to 4*/
+{
+   unsigned char buffer[3];
 
-`    perror("Failed to open the i2c bus");`
-
-`    exit(1);}`
-
-`int addr = adres;`          // adres urządzenia odczytany po wykonaniu polecenia `i2cdetect -y 1`
-
-`if (ioctl(file, I2C_SLAVE, addr) < 0) {`
-
-`    printf("Failed to acquire bus access and/or talk to slave.\n");`
-
-`    exit(1)};`
+   /* pierwszy bajt to 01011XX0, gdzie XX to adres kanału 00 to kanał A, 01:B, 10:C, 11:D */
+   buffer[0]=0x58 | ((channel-1) << 1);
+   /* kolejne dwa bajty to XPPYDDDD DDDDDDDD, gdzie X Vref (0 gdy Vdd, a jeden gdy 2,048), Y to wzmocnienie (może przyjmować wartość 0 gdy wynosi 1 oraz 1 gdy wynosi 2, PP to tryb: normalny tryb to 00) && D to nowa wartość napięcia */
+   buffer[1] = (((value >> 8) & 0x0F) | (reference << 7) | (gain << 4));
+   buffer[2] = value & 0xFF;
+   if (write(file_i2c, buffer, 3) != 3) return(-1);
+   return(0);
+}
+```
