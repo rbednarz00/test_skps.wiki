@@ -39,6 +39,19 @@ Pojawia się adres naszego urządzenia, jeśli nie to należy sprawdzić czy dob
 Przetwornik cyfrowo analogowy komunikuje się poprzez magistralę I2C (pozwala ona komunikować się z wieloma urządzeniami podłączonymi za pomocą
 magistrali o dwóch liniach SDA i SCL oraz masy).
 
+Przydatne biblioteki
+```
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <stdint.h>
+#include <fcntl.h>
+#include <stdbool.h> 
+#include <time.h>
+#include <sys/ioctl.h>
+#include <linux/i2c-dev.h>
+```
+
 Inicjalizacja połączenia I2C w C:
 ```
 int file_i2c;
