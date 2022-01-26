@@ -53,8 +53,8 @@ Inicjalizacja połączenia I2C w C:
 
 `int addr = adres;`          // adres urządzenia odczytany po wykonaniu polecenia `i2cdetect -y 1`
 
-`if (ioctl(file, I2C_SLAVE, addr) < 0) {'
+`if (ioctl(file, I2C_SLAVE, addr) < 0) {`
 
-`    printf("Failed to acquire bus access and/or talk to slave.\n");'
+`    printf("Failed to acquire bus access and/or talk to slave.\n");`
 
-`    exit(1)};'
+`    exit(1)};`
