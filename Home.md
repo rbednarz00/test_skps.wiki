@@ -1,4 +1,4 @@
-### Opis projektu
+# Opis projektu
 
 ## Założenia działania
 Celem naszego projektu było użycie przetwornika cyfrowo analogowego (mcp4728) do sterowanie diodą dwukolorową.
@@ -33,3 +33,8 @@ Następnie należy wykonać polecenia:
 Kolejnym krokiem jest sprawdzenie czy po wykonaniu polecenia:
 `i2cdetect -y 1`
 Pojawia się adres naszego urządzenia, jeśli nie to należy sprawdzić czy dobrze podłączyliśmy urządzenia.
+
+
+## Przetwornik cyfrowo-analogowy
+Przetwornik cyfrowo analogowy komunikuje się poprzez magistralę I2C (pozwala ona komunikować się z wieloma urządzeniami podłączonymi za pomocą
+magistrali o dwóch liniach SDA i SCL oraz masy).
