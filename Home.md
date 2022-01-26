@@ -54,6 +54,18 @@ if (ioctl(file_i2c, I2C_SLAVE, addr) < 0) {
 
 
 Wiadomość do aktualizacji wyjść analogowych: 00000000 00001000
+/* aktualizacja wyjść*/
+{
+   unsigned char buffer[3];
+
+   buffer[0]=0x00;
+   buffer[1]=0x08;
+
+   if (write(file_i2c, buffer, 2) != 2) return(-1);
+   return(0);
+}
+```
+
 
 ```
 /* zapis nowej wartości na wybrany kanał DAC - kanały 1 to 4*/
@@ -62,7 +74,7 @@ Wiadomość do aktualizacji wyjść analogowych: 00000000 00001000
 
    /* pierwszy bajt to 01011XX0, gdzie XX to adres kanału 00 to kanał A, 01:B, 10:C, 11:D */
    buffer[0]=0x58 | ((channel-1) << 1);
-   /* kolejne dwa bajty to XPPYDDDD DDDDDDDD, gdzie X Vref (0 gdy Vdd, a jeden gdy 2,048), Y to wzmocnienie (może przyjmować wartość 0 gdy wynosi 1 oraz 1 gdy wynosi 2, PP to tryb: normalny tryb to 00) && D to nowa wartość napięcia */
+   /* kolejne dwa bajty to XPPYDDDD DDDDDDDD, gdzie X Vref: reference (0 gdy Vdd, a jeden gdy 2,048), Y to wzmocnienie:gain (może przyjmować wartość 0 gdy wynosi 1 oraz 1 gdy wynosi 2, PP to tryb: normalny tryb to 00) && D to nowa wartość napięcia: value) */
    buffer[1] = (((value >> 8) & 0x0F) | (reference << 7) | (gain << 4));
    buffer[2] = value & 0xFF;
    if (write(file_i2c, buffer, 3) != 3) return(-1);
