@@ -38,3 +38,17 @@ Pojawia się adres naszego urządzenia, jeśli nie to należy sprawdzić czy dob
 ## Przetwornik cyfrowo-analogowy
 Przetwornik cyfrowo analogowy komunikuje się poprzez magistralę I2C (pozwala ona komunikować się z wieloma urządzeniami podłączonymi za pomocą
 magistrali o dwóch liniach SDA i SCL oraz masy).
+
+Inicjalizacja połączenia I2C w C:
+`int file;
+char *filename = "/dev/i2c-1";
+if ((file = open(filename, O_RDWR)) < 0) {
+    perror("Failed to open the i2c bus");
+    exit(1);
+
+int addr = adres;          // adres urządzenia odczytany po wykonaniu polecenia `i2cdetect -y 1`
+if (ioctl(file, I2C_SLAVE, addr) < 0) {
+    printf("Failed to acquire bus access and/or talk to slave.\n");
+    exit(1);
+}
+}`
