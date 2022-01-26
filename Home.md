@@ -54,6 +54,7 @@ if (ioctl(file_i2c, I2C_SLAVE, addr) < 0) {
 
 
 Wiadomość do aktualizacji wyjść analogowych: 00000000 00001000
+```
 /* aktualizacja wyjść*/
 {
    unsigned char buffer[3];
