@@ -51,7 +51,7 @@ Inicjalizacja połączenia I2C w C:
 
 `    exit(1);}`
 
-`int addr = adres;          // adres urządzenia odczytany po wykonaniu polecenia `i2cdetect -y 1`
+`int addr = adres;`          // adres urządzenia odczytany po wykonaniu polecenia `i2cdetect -y 1`
 
 `if (ioctl(file, I2C_SLAVE, addr) < 0) {'
 
