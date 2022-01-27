@@ -92,7 +92,7 @@ Zapis nowej wartości na wybrany kanał DAC - kanały od 1 (A) do 4 (D)
    if (write(file_i2c, buffer, 3) != 3) error("readI2c Failed to read from the i2c bus.\n");
 }
 ```
-
+Aby sterować światłem diody należy wykorzystać zmianę wartości na wybranym kanale DAC, dla kanałów podłączonych do diody, a następnie wywołać funkcje aktualizującą wyjścia. Nowe wartości na wyjściach podaje użytkownik, wartości te są z zakresu 0-4095mV.
 W razie potrzeby innych punkcji można skorzystać z datasheet dla mcp4728, gdzie są opisane wiadomości dla pozostałych funkcji.
 
 
