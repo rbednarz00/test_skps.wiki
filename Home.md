@@ -103,3 +103,20 @@ W razie potrzeby innych punkcji można skorzystać z datasheet dla mcp4728, gdzi
 W sekcji Package/$(PKG_NAME) dodanie DEPENDS:= +libgpiod
 W sekcji Build/Compile dodanie w 2 linijce -lgpiod
 ```
+3. Jeżeli nie jest zainstalowana biblioteka libgpiod:
+```
+scripts/feeds update
+scripts/feeds install libgpiod
+```
+4. W folderze z rozpakowanym SDK na końcu zbioru "feeds.conf.default" dopisujemy linię:
+`src-link {nazwa} {ścieżka do folderu z pakietem}`
+
+5. Wykonujemy polecenia:
+```
+export LANG=C
+scripts/feeds update {nazwa}
+scripts/feeds install -p {nazwa} -a
+```
+6. Wybranie pakietów do kompilacji (`make menuconfig`)
+7. Kompilacja pakietu poleceniem make package/{nazwa pakietu}/compile
+8. Tak stworzony pakiet (znajduje się w katalogu bin/packages/aarch64_cortex-a72/{nazwa pakietu}/{nazwa pliku ipk}.ipk) można przenieść na RP4.
