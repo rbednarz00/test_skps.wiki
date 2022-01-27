@@ -120,3 +120,5 @@ scripts/feeds install -p {nazwa} -a
 6. Wybranie pakietów do kompilacji (`make menuconfig`)
 7. Kompilacja pakietu poleceniem make package/{nazwa pakietu}/compile
 8. Tak stworzony pakiet (znajduje się w katalogu bin/packages/aarch64_cortex-a72/{nazwa pakietu}/{nazwa pliku ipk}.ipk) można przenieść na RP4.
+9. Na RP4 wykonujemy polecenie `opkg install {pakiet}.ipk` a następnie możemy uruchomić pakiet wpisując jego nazwę.
+`
