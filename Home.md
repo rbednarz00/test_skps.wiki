@@ -94,3 +94,12 @@ Zapis nowej wartości na wybrany kanał DAC - kanały od 1 (A) do 4 (D)
 ```
 
 W razie potrzeby innych punkcji można skorzystać z datasheet dla mcp4728, gdzie są opisane wiadomości dla pozostałych funkcji.
+
+
+## Stworzenie pakietu 
+1. Pobieramy SDK i wypakowujemy go.
+2. Modyfikacja bazowego pakietu (z wykładów): podmiana pliku c, zamiana nazwy pakietu w makefile oraz:
+```
+W sekcji Package/$(PKG_NAME) dodanie DEPENDS:= +libgpiod
+W sekcji Build/Compile dodanie w 2 linijce -lgpiod
+```
