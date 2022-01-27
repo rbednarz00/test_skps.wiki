@@ -75,8 +75,7 @@ Wiadomość do aktualizacji wyjść analogowych: 00000000 00001000
    buffer[0]=0x00;
    buffer[1]=0x08;
 
-   if (write(file_i2c, buffer, 2) != 2) return(-1);
-   return(0);
+   if (write(file_i2c, buffer, 2) != 2) error("readI2c Failed to read from the i2c bus.\n");
 }
 ```
 
@@ -90,7 +89,8 @@ Zapis nowej wartości na wybrany kanał DAC - kanały od 1 (A) do 4 (D)
    /* kolejne dwa bajty to XPPYDDDD DDDDDDDD, gdzie X Vref przyjęto 0 (0 gdy Vdd, a jeden gdy 2,048), Y to wzmocnienie przyjęto 0 (może przyjmować wartość 0 gdy wynosi 1 oraz 1 gdy wynosi 2, PP to tryb: normalny tryb to 00) && D to nowa wartość napięcia: value) */
    buffer[1] = (((value >> 8) & 0x0F);
    buffer[2] = value & 0xFF;
-   if (write(file_i2c, buffer, 3) != 3) return(-1);
-   return(0);
+   if (write(file_i2c, buffer, 3) != 3) error("readI2c Failed to read from the i2c bus.\n");
 }
 ```
+
+W razie potrzeby innych punkcji można skorzystać z datasheet dla mcp4728, gdzie są opisane wiadomości dla pozostałych funkcji.
